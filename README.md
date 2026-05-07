@@ -1,6 +1,6 @@
 # Versa Motors
 
-Landing page profissional para uma revenda de carros seminovos fictícia, desenvolvida como projeto de portfólio.
+Landing page profissional para uma revendedora de carros seminovos fictícia, desenvolvida como projeto de portfólio.
 
 ## Tecnologias
 
@@ -80,6 +80,10 @@ Para adaptar o projeto a um cliente real, edite os seguintes arquivos:
 - **`src/components/Contact.tsx`** e **`src/components/Footer.tsx`** — atualize o número de WhatsApp, endereço e horários
 - **`src/app/layout.tsx`** — ajuste o título e a descrição para SEO
 - **`src/app/globals.css`** — altere as cores da paleta se necessário
+
+## Desenvolvedora
+
+Desenvolvido por **Julia Torres** — [github.com/torresjulia](https://github.com/torresjulia)
 
 ## Decisões Técnicas
 
