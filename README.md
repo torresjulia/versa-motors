@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Versa Motors
 
-## Getting Started
+Landing page profissional para uma revenda de carros seminovos fictícia, desenvolvida como projeto de portfólio.
 
-First, run the development server:
+## Tecnologias
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** — App Router, Server Components, geração estática
+- **React 19**
+- **TypeScript**
+- **Tailwind CSS v4** — configuração via `@theme inline`, sem `tailwind.config.js`
+
+## Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── layout.tsx          # Metadata SEO, fonte Inter, lang="pt-BR"
+│   ├── page.tsx            # Composição das seções
+│   └── globals.css         # Tokens de cor e reset global
+├── components/
+│   ├── Navbar.tsx          # Navbar fixa com scroll behavior e menu mobile
+│   ├── Hero.tsx            # Seção hero com headline, stats e CTAs
+│   ├── Catalog.tsx         # Grid de cards de veículos
+│   ├── VehicleCard.tsx     # Card individual com link direto para WhatsApp
+│   ├── Differentials.tsx   # Diferenciais da revenda (6 blocos)
+│   ├── Testimonials.tsx    # Depoimentos de clientes com avaliação em estrelas
+│   ├── Contact.tsx         # CTA WhatsApp, telefone e localização
+│   └── Footer.tsx          # Rodapé com links e informações da empresa
+└── data/
+    └── vehicles.ts         # Dados fictícios dos veículos (tipados com TypeScript)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Seções da Landing Page
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Seção | Âncora | Descrição |
+|---|---|---|
+| Hero | `#hero` | Headline impactante, estatísticas e dois CTAs |
+| Catálogo | `#catalogo` | 6 cards de veículos com marca, modelo, ano, km e preço |
+| Diferenciais | `#diferenciais` | Procedência, garantia, financiamento e mais |
+| Depoimentos | `#depoimentos` | 6 depoimentos com avaliação em estrelas |
+| Contato | `#contato` | WhatsApp, telefone, horário e endereço |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Paleta de Cores
 
-## Learn More
+| Token | Hex | Uso |
+|---|---|---|
+| `brand-black` | `#0A0A0A` | Fundo principal |
+| `brand-dark` | `#141414` | Fundo de cards |
+| `brand-gray` | `#1E1E1E` | Seções alternadas |
+| `brand-muted` | `#6B7280` | Texto secundário |
+| `brand-accent` | `#E63946` | CTAs, destaques, hover |
+| `brand-accent-dark` | `#B91C1C` | Estado hover dos botões |
+| `brand-white` | `#F5F5F5` | Texto principal |
 
-To learn more about Next.js, take a look at the following resources:
+## Como Rodar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Pré-requisitos:** Node.js 20+
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Instalar dependências
+npm install
 
-## Deploy on Vercel
+# Servidor de desenvolvimento
+npm run dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Build de produção
+npm run build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Iniciar servidor de produção
+npm start
+```
+
+Acesse `http://localhost:3000`.
+
+## Personalização
+
+Para adaptar o projeto a um cliente real, edite os seguintes arquivos:
+
+- **`src/data/vehicles.ts`** — substitua os veículos fictícios pelo estoque real
+- **`src/components/Contact.tsx`** e **`src/components/Footer.tsx`** — atualize o número de WhatsApp, endereço e horários
+- **`src/app/layout.tsx`** — ajuste o título e a descrição para SEO
+- **`src/app/globals.css`** — altere as cores da paleta se necessário
+
+## Decisões Técnicas
+
+- **Server Components por padrão** — apenas a `Navbar` usa `"use client"` por precisar de estado para o scroll e o menu mobile
+- **Tailwind CSS v4** — tokens de cor definidos via `@theme inline` no CSS, sem arquivo de configuração separado
+- **Scroll suave** — configurado via `scroll-behavior: smooth` no CSS global
+- **Links WhatsApp** — gerados dinamicamente com mensagem pré-preenchida por veículo
